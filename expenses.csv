@@ -1,10 +1,10 @@
-id,fecha,descripcion,cantidad,categoria
-1,2026-11-24,"Braver 7 Kilos",42000,"Masctoas"
-2,2026-11-23,"Programa de becas",15000,"Educación"
-3,2026-11-22,"Demand de desarrolladores",8500,"Mercado laboral"
-4,2026-11-21,"Estudio de salarios",35000,"Tecnología"
-5,2026-11-20,"TypeScript en Chile",12000,"Educación"
-6,2026-11-19,"Crecimiento de TypeScript",122,"Tecnología"
-7,2026-11-18,"Salario mínimo legal",18000,"Economía"
-8,2026-11-17,"Curso de Python",12000,"Gratis"
-9,2026-11-16,"Empresas tecnológicas",80,"Empresas"
+1,2026-11-30,Manzana,1240
+2,2026-11-30,Manzana,1240
+3,2026-11-30,Manzana,1240
+4,2026-11-30,Manzana,1240
+5,2026-11-30,Pan,1500
+6,2026-11-30,Leche,1100
+7,2026-11-30,Café,3500
+2,2026-11-30,Arroz,1350
+9,2026-11-30,Huevos,4200
+10,2026-11-30,Huevos,4200
