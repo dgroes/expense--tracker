@@ -1,7 +1,7 @@
 import csv
 import argparse
 from datetime import date
-
+from typing import Optional
 
 def movements_csv():
     expenses = []
@@ -47,6 +47,11 @@ def expenses():
     parser_list = subparsers.add_parser("list", help="Listado de movimientos")
 
     parser_summary = subparsers.add_parser("summary", help="Sacar cuentas totales")
+    parser_summary.add_argument(
+        "--mes", type=int, help="Mes del año actual"
+    )
+
+
     parser_delete = subparsers.add_parser("delete", help="Eliminar movimiento por 'ID'")
 
     def assing_id():
@@ -83,13 +88,26 @@ def expenses():
             des = m[2][:10] + "..." if len(m[2]) > 11 else m[2]
             print(f"{m[0]:<4} {m[1]:<12} {des:<14} ${m[3]:<8}")
 
+    # 
+    def summary(month: Optional[int]):
 
-        # return type(movements_list)
-
-    def sumarry():
         # SUMMARY
         # expense-tracker summary
-        pass
+        summary_month = []
+        movements_list = movements_csv()
+        for m in movements_list:
+            ano_en_curso = date.today().year
+            fecha = date.fromisoformat(m[1])
+            mes = fecha.month
+            if ano_en_curso == fecha.year:
+                if month == fecha.month:
+                    summary_month.append(int(m[3]))
+
+            # print(f"{type(fecha)} - {fecha} {mes} {ano_en_curso}")
+
+        return sum(summary_month)
+
+        
 
     def delete():
         # DELETE
@@ -104,6 +122,12 @@ def expenses():
         print(f"Gasto agregado con éxito: (ID: {last_id - 1})")
     if args.action == "list":
         print(list())
+    if args.action == "summary":
+
+        month_number = args.mes
+        month_name = date(2000, month_number, 1).strftime("%B")
+
+        print(f"Total expenses for {month_name}: ${summary(args.mes)}")
 
 
 expenses()
