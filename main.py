@@ -19,14 +19,6 @@ def add_movements_csv(movement):
         writer.writerow(movement)
 
 
-def delete_id_repetidos():
-    pass
-    # lectura inical del fichero, si hay id que de manera ascendente faltan,
-    # por ejemplo: [1,2,4,7,9] no pasa nada
-    # Si hay IDs repetidos se reemplazaran todos los IDs añadiendo de manera ascendente 1
-    # en adelante en todas las filas
-
-
 def expenses():
 
     movement = []
@@ -51,7 +43,9 @@ def expenses():
 
     # SUMARY
     parser_summary = subparsers.add_parser("summary", help="Sacar cuentas totales")
-    parser_summary.add_argument("--month", type=int, required=False, help="Mes del año actual")
+    parser_summary.add_argument(
+        "--month", type=int, required=False, help="Mes del año actual"
+    )
 
     # DELETE
     parser_delete = subparsers.add_parser("delete", help="Eliminar movimiento por 'ID'")
@@ -72,6 +66,11 @@ def expenses():
     )
     parser_edit.add_argument(
         "--amount", type=str, required=False, help="Monto a modificar"
+    )
+
+    # UPDATE ID (opcional) // Reindex: Reordenar índices
+    parser_reindex = subparsers.add_parser(
+        "reindex", help="Reindex expense IDs sequentially"
     )
 
     def assing_id():
@@ -109,7 +108,7 @@ def expenses():
             print(f"{m[0]:<4} {m[1]:<12} {des:<20} ${m[3]:<8}")
 
     #
-    def summary(month= None):
+    def summary(month=None):
 
         # SUMMARY
         # expense-tracker summary
@@ -174,6 +173,22 @@ def expenses():
                 )  # <- fuera del 'if/else' para escribir todas las filas
         return result
 
+    def reindex():
+        # lectura inical del fichero, si hay id que de manera ascendente faltan,
+        # por ejemplo: [1,2,4,7,9] no pasa nada
+        # Si hay IDs repetidos se reemplazaran todos los IDs añadiendo de manera ascendente 1
+        # en adelante en todas las filas
+        with open("expenses.csv", mode="r", newline="", encoding="utf-8") as file:
+            rows = list(csv.reader(file))
+
+        with open("expenses.csv", mode="w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            counter = 1
+            for row in rows:
+                row[0] = counter
+                counter += 1
+                writer.writerow(row)
+
     args = parser.parse_args()
 
     if args.action == "add":
@@ -214,8 +229,9 @@ def expenses():
                 print("Expense edited successfully")
             if result is False:
                 print("ID not found")
-
-    print("")
+    if args.action == "reindex":
+        reindex()
+        print("Expenses reindexed successfully")
 
     # print(edit(1, "2026-11-12", "Sueldo: Mirador", 280000))
 
