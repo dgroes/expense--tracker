@@ -36,6 +36,8 @@ def expenses():
 
     # Subcomando
     subparsers = parser.add_subparsers(dest="action", help="Acción a implementar")
+
+    # ADD
     parser_add = subparsers.add_parser("add", help="Añadir nuevo movimiento")
     parser_add.add_argument(
         "--description", required=True, type=str, help="Descripción de movimiento"
@@ -44,14 +46,32 @@ def expenses():
         "--amount", required=True, type=int, help="Monto del movimiento"
     )
 
+    # LIST
     parser_list = subparsers.add_parser("list", help="Listado de movimientos")
 
+    # SUMARY
     parser_summary = subparsers.add_parser("summary", help="Sacar cuentas totales")
     parser_summary.add_argument("--month", type=int, help="Mes del año actual")
 
+    # DELETE
     parser_delete = subparsers.add_parser("delete", help="Eliminar movimiento por 'ID'")
     parser_delete.add_argument(
         "--id", type=int, required=True, help="ID del registro a eliminar"
+    )
+
+    # EDIT
+    parser_edit = subparsers.add_parser("edit", help="Editar un registro")
+    parser_edit.add_argument(
+        "--id", type=int, required=True, help="ID del registro a editar"
+    )
+    parser_edit.add_argument(
+        "--date", type=str, required=False, help="Fecha a modificar"
+    )
+    parser_edit.add_argument(
+        "--description", type=str, required=False, help="Descripción a modificar"
+    )
+    parser_edit.add_argument(
+        "--amount", type=str, required=False, help="Monto a modificar"
     )
 
     def assing_id():
@@ -89,7 +109,7 @@ def expenses():
             print(f"{m[0]:<4} {m[1]:<12} {des:<20} ${m[3]:<8}")
 
     #
-    def summary(month: Optional[int]):
+    def summary(month: Optional[int] = None):
 
         # SUMMARY
         # expense-tracker summary
@@ -109,7 +129,7 @@ def expenses():
 
     def delete(id):
         result = False
-        target_id = int(id) 
+        target_id = int(id)
 
         with open("expenses.csv", mode="r", newline="", encoding="utf-8") as file:
             rows = list(csv.reader(file))
@@ -126,8 +146,30 @@ def expenses():
 
         return result
 
+    def edit(id, date=None, description=None, amount=None):
+        result = False
+        target_id = int(id)  # Obligatorio
 
+        with open("expenses.csv", mode="r", newline="", encoding="utf-8") as file:
+            rows = list(csv.reader(file))
 
+        with open("expenses.csv", mode="w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            for row in rows:
+                if not row:
+                    continue
+                if int(row[0]) == target_id:
+                    result = True
+                    if date is not None:
+                        row[1] = date
+                    if description is not None:
+                        row[2] = description
+                    if amount is not None:
+                        row[3] = amount
+                writer.writerow(
+                    row
+                )  # <- fuera del 'if/else' para escribir todas las filas
+        return result
 
     args = parser.parse_args()
 
@@ -146,12 +188,30 @@ def expenses():
     if args.action == "delete":
         result = delete(args.id)
         if result is False:
-            print("ID no encontrado")
-        if result is True: 
+            print("ID not found")
+        if result is True:
             print("Expense deleted successfully")
 
+    if args.action == "edit":
+        if args.date is None and args.description is None and args.amount is None:
+            print(
+                "Debe indicar almenos un campo a editar (--date, --description o --amount)"
+            )
+        else:
+            result = edit(
+                id=args.id,
+                date=args.date,
+                description=args.description,
+                amount=args.amount,
+            )
+            if result is True:
+                print("Expense edited successfully")
+            if result is False:
+                print("ID not found")
 
     print("")
+
+    # print(edit(1, "2026-11-12", "Sueldo: Mirador", 280000))
 
 
 expenses()
