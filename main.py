@@ -1,30 +1,27 @@
+import json
 import csv
+import os
 import argparse
 from datetime import date
-from typing import Optional
+
+FILE_NAME = "expenses.json"
 
 
-def movements_csv():
-    expenses = []
-    with open("expenses.csv", newline="", encoding="utf-8") as file:
-        spamreader = csv.reader(file, delimiter=",")
-        for row in spamreader:
-            expenses.append(row)
-    return expenses
+def movements_json():
+    if not os.path.exists(FILE_NAME):
+        return []
+    with open(FILE_NAME, mode="r", encoding="utf-8") as f:
+        return json.load(f)
 
 
-def add_movements_csv(movement):
-    with open("expenses.csv", mode="a", newline="", encoding="utf-8") as file:
-        writer = csv.writer(file)
-        writer.writerow(movement)
+def save_movements_json(expenses):
+    with open(FILE_NAME, mode="w", encoding="utf-8") as f:
+        json.dump(expenses, f, indent=4, ensure_ascii=False)
 
 
 def expenses():
 
-    movement = []
-
     parser = argparse.ArgumentParser(description="Expenses")
-    # parser.add_argument("archivo", help="Ruta del archivo de entrada")
 
     # Subcomando
     subparsers = parser.add_subparsers(dest="action", help="Acción a implementar")
@@ -65,7 +62,7 @@ def expenses():
         "--description", type=str, required=False, help="Descripción a modificar"
     )
     parser_edit.add_argument(
-        "--amount", type=str, required=False, help="Monto a modificar"
+        "--amount", type=int, required=False, help="Monto a modificar"
     )
 
     # UPDATE ID (opcional) // Reindex: Reordenar índices
@@ -74,103 +71,86 @@ def expenses():
     )
 
     def assing_id():
-        movements = movements_csv()
+        movements = movements_json()
 
         if not movements:
             return 1
-        else:
-            last_row = movements[-1]
-            last_id = int(last_row[0])
-
-            return last_id + 1
+        return movements[-1]["id"] + 1
 
     def add(description, amount):
-        # ADD
-        # expense-tracker add --description "Lunch" --amount 20
-        today = date.today()
-        id = assing_id()
-        movement.extend(
-            [
-                id,
-                today,
-                description,
-                amount,
-            ]
+        movements = movements_json()
+        new_id = assing_id()
+        movements.append(
+            {
+                "id": new_id,
+                "date": date.today().isoformat(),
+                "description": description,
+                "amount": amount,
+            }
         )
-
-        add_movements_csv(movement)
+        save_movements_json(movements)
+        return new_id
 
     def list_e():
-        movements_list = movements_csv()
+        movements_list = movements_json()
         print(f"{'ID':<4} {'Date':<12} {'Description':<20} {'Amount':<8}")
         for m in movements_list:
-            des = m[2][:16] + "..." if len(m[2]) > 17 else m[2]
-            print(f"{m[0]:<4} {m[1]:<12} {des:<20} ${m[3]:<8}")
+            des = (
+                m["description"][:16] + "..."
+                if len(m["description"]) > 17
+                else m["description"]
+            )
+            print(f"{m["id"]:<4} {m["date"]:<12} {des:<20} ${m["amount"]:<8}")
 
-    #
     def summary(month=None):
 
         # SUMMARY
         # expense-tracker summary
         summary_movements = []
-        movements_list = movements_csv()
+        movements_list = movements_json()
         for m in movements_list:
 
             if month is not None:
-                ano_en_curso = date.today().year
-                fecha = date.fromisoformat(m[1])
-                mes = fecha.month
-                if ano_en_curso == fecha.year:
-                    if month == fecha.month:
-                        summary_movements.append(int(m[3]))
+                current_year = date.today().year
+                m_date = date.fromisoformat(m["date"])
+
+                if current_year == m_date.year:
+                    if month == m_date.month:
+                        summary_movements.append(m["amount"])
             else:
-                summary_movements.append(int(m[3]))
-            # print(f"{type(fecha)} - {fecha} {mes} {ano_en_curso}")
+                summary_movements.append(m["amount"])
 
         return sum(summary_movements)
 
     def delete(id):
+        movements = movements_json()
+        new_movement = [m for m in movements if m["id"] != id]
+
+        # Verificar si se borró algo. Si la lista es del lismo 'len()' que la inicial
+        if len(new_movement) == len(movements):
+            return False
+
+        save_movements_json(new_movement)
+        return True
+
+
+
+    def edit(id, new_date=None, description=None, amount=None):
         result = False
-        target_id = int(id)
+        movements = movements_json()
 
-        with open("expenses.csv", mode="r", newline="", encoding="utf-8") as file:
-            rows = list(csv.reader(file))
+        for m in movements:
+            if m["id"] == id:
+                result = True
+                if new_date is not None:
+                    m["date"] = new_date
+                if description is not None:
+                    m["description"] = description
+                if amount is not None:
+                    m["amount"] = amount
 
-        with open("expenses.csv", mode="w", newline="", encoding="utf-8") as file:
-            writer = csv.writer(file)
-            for row in rows:
-                if not row:
-                    continue
-                if int(row[0]) == target_id:
-                    result = True
-                else:
-                    writer.writerow(row)
-
-        return result
-
-    def edit(id, date=None, description=None, amount=None):
-        result = False
-        target_id = int(id)  # Obligatorio
-
-        with open("expenses.csv", mode="r", newline="", encoding="utf-8") as file:
-            rows = list(csv.reader(file))
-
-        with open("expenses.csv", mode="w", newline="", encoding="utf-8") as file:
-            writer = csv.writer(file)
-            for row in rows:
-                if not row:
-                    continue
-                if int(row[0]) == target_id:
-                    result = True
-                    if date is not None:
-                        row[1] = date
-                    if description is not None:
-                        row[2] = description
-                    if amount is not None:
-                        row[3] = amount
-                writer.writerow(
-                    row
-                )  # <- fuera del 'if/else' para escribir todas las filas
+        if result:
+            save_movements_json(movements)
         return result
 
     def reindex():
@@ -178,16 +158,20 @@ def expenses():
         # por ejemplo: [1,2,4,7,9] no pasa nada
         # Si hay IDs repetidos se reemplazaran todos los IDs añadiendo de manera ascendente 1
         # en adelante en todas las filas
-        with open("expenses.csv", mode="r", newline="", encoding="utf-8") as file:
-            rows = list(csv.reader(file))
+        movements = movements_json()
+        counter = 1
+        for m in movements:
+            m["id"] = counter
+            counter += 1
+        save_movements_json(movements)
 
-        with open("expenses.csv", mode="w", newline="", encoding="utf-8") as file:
+        """ with open("expenses.csv", mode="w", newline="", encoding="utf-8") as file:
             writer = csv.writer(file)
             counter = 1
             for row in rows:
                 row[0] = counter
                 counter += 1
-                writer.writerow(row)
+                writer.writerow(row) """
 
     args = parser.parse_args()
 
@@ -196,7 +180,7 @@ def expenses():
         last_id = assing_id()
         print(f"Gasto agregado con éxito: (ID: {last_id - 1})")
     if args.action == "list":
-        print(list_e())
+        list_e()
     if args.action == "summary":
         if args.month is not None:
             month_number = args.month
@@ -220,10 +204,10 @@ def expenses():
             )
         else:
             result = edit(
-                id=args.id,
-                date=args.date,
-                description=args.description,
-                amount=args.amount,
+                args.id,
+                args.date,
+                args.description,
+                args.amount,
             )
             if result is True:
                 print("Expense edited successfully")
@@ -232,8 +216,6 @@ def expenses():
     if args.action == "reindex":
         reindex()
         print("Expenses reindexed successfully")
-
-    # print(edit(1, "2026-11-12", "Sueldo: Mirador", 280000))
 
 
 expenses()

@@ -1,0 +1,56 @@
+[
+    {
+        "id": 1,
+        "date": "1990-01-01",
+        "description": "Sueldo: Mirador",
+        "amount": 290000
+    },
+    {
+        "id": 2,
+        "date": "2026-11-30",
+        "description": "Macdonald",
+        "amount": -3890
+    },
+    {
+        "id": 3,
+        "date": "2026-11-30",
+        "description": "Bravery Gato",
+        "amount": -42000
+    },
+    {
+        "id": 4,
+        "date": "2026-11-30",
+        "description": "Corte de pelo",
+        "amount": -12000
+    },
+    {
+        "id": 5,
+        "date": "2026-11-30",
+        "description": "Pan",
+        "amount": -1200
+    },
+    {
+        "id": 6,
+        "date": "2026-11-30",
+        "description": "Pan",
+        "amount": -1300
+    },
+    {
+        "id": 7,
+        "date": "2026-11-03",
+        "description": "Cuerdas Daddario",
+        "amount": -10000
+    },
+    {
+        "id": 8,
+        "date": "2026-12-01",
+        "description": "Pago de internet Mundo Hogar",
+        "amount": 15000
+    },
+    {
+        "id": 9,
+        "date": "2026-11-03",
+        "description": "Rust is God",
+        "amount": -10000
+    }
+]
