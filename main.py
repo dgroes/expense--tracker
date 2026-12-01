@@ -3,6 +3,7 @@ import argparse
 from datetime import date
 from typing import Optional
 
+
 def movements_csv():
     expenses = []
     with open("expenses.csv", newline="", encoding="utf-8") as file:
@@ -46,12 +47,12 @@ def expenses():
     parser_list = subparsers.add_parser("list", help="Listado de movimientos")
 
     parser_summary = subparsers.add_parser("summary", help="Sacar cuentas totales")
-    parser_summary.add_argument(
-        "--month", type=int, help="Mes del año actual"
-    )
-
+    parser_summary.add_argument("--month", type=int, help="Mes del año actual")
 
     parser_delete = subparsers.add_parser("delete", help="Eliminar movimiento por 'ID'")
+    parser_delete.add_argument(
+        "--id", type=int, required=True, help="ID del registro a eliminar"
+    )
 
     def assing_id():
         movements = movements_csv()
@@ -80,14 +81,14 @@ def expenses():
 
         add_movements_csv(movement)
 
-    def list():
+    def list_e():
         movements_list = movements_csv()
-        print(f"{'ID':<4} {'Date':<12} {'Description':<14} {'Amount':<8}")
+        print(f"{'ID':<4} {'Date':<12} {'Description':<20} {'Amount':<8}")
         for m in movements_list:
-            des = m[2][:10] + "..." if len(m[2]) > 11 else m[2]
-            print(f"{m[0]:<4} {m[1]:<12} {des:<14} ${m[3]:<8}")
+            des = m[2][:16] + "..." if len(m[2]) > 17 else m[2]
+            print(f"{m[0]:<4} {m[1]:<12} {des:<20} ${m[3]:<8}")
 
-    # 
+    #
     def summary(month: Optional[int]):
 
         # SUMMARY
@@ -106,12 +107,27 @@ def expenses():
 
         return sum(summary_month)
 
-        
+    def delete(id):
+        result = False
+        target_id = int(id) 
 
-    def delete():
-        # DELETE
-        # expense-tracker delete --id 2
-        pass
+        with open("expenses.csv", mode="r", newline="", encoding="utf-8") as file:
+            rows = list(csv.reader(file))
+
+        with open("expenses.csv", mode="w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            for row in rows:
+                if not row:
+                    continue
+                if int(row[0]) == target_id:
+                    result = True
+                else:
+                    writer.writerow(row)
+
+        return result
+
+
+
 
     args = parser.parse_args()
 
@@ -120,13 +136,22 @@ def expenses():
         last_id = assing_id()
         print(f"Gasto agregado con éxito: (ID: {last_id - 1})")
     if args.action == "list":
-        print(list())
+        print(list_e())
     if args.action == "summary":
-
         month_number = args.month
         month_name = date(2000, month_number, 1).strftime("%B")
 
         print(f"Total expenses for {month_name}: ${summary(args.month)}")
+
+    if args.action == "delete":
+        result = delete(args.id)
+        if result is False:
+            print("ID no encontrado")
+        if result is True: 
+            print("Expense deleted successfully")
+
+
     print("")
+
 
 expenses()
