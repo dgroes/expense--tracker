@@ -52,5 +52,11 @@
         "date": "2026-11-03",
         "description": "Rust is God",
         "amount": -10000
+    },
+    {
+        "id": 10,
+        "date": "2026-12-01",
+        "description": "Tomates",
+        "amount": -2340
     }
 ]
