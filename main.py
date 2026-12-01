@@ -51,7 +51,7 @@ def expenses():
 
     # SUMARY
     parser_summary = subparsers.add_parser("summary", help="Sacar cuentas totales")
-    parser_summary.add_argument("--month", type=int, help="Mes del año actual")
+    parser_summary.add_argument("--month", type=int, required=False, help="Mes del año actual")
 
     # DELETE
     parser_delete = subparsers.add_parser("delete", help="Eliminar movimiento por 'ID'")
@@ -109,23 +109,26 @@ def expenses():
             print(f"{m[0]:<4} {m[1]:<12} {des:<20} ${m[3]:<8}")
 
     #
-    def summary(month: Optional[int] = None):
+    def summary(month= None):
 
         # SUMMARY
         # expense-tracker summary
-        summary_month = []
+        summary_movements = []
         movements_list = movements_csv()
         for m in movements_list:
-            ano_en_curso = date.today().year
-            fecha = date.fromisoformat(m[1])
-            mes = fecha.month
-            if ano_en_curso == fecha.year:
-                if month == fecha.month:
-                    summary_month.append(int(m[3]))
 
+            if month is not None:
+                ano_en_curso = date.today().year
+                fecha = date.fromisoformat(m[1])
+                mes = fecha.month
+                if ano_en_curso == fecha.year:
+                    if month == fecha.month:
+                        summary_movements.append(int(m[3]))
+            else:
+                summary_movements.append(int(m[3]))
             # print(f"{type(fecha)} - {fecha} {mes} {ano_en_curso}")
 
-        return sum(summary_month)
+        return sum(summary_movements)
 
     def delete(id):
         result = False
@@ -180,10 +183,13 @@ def expenses():
     if args.action == "list":
         print(list_e())
     if args.action == "summary":
-        month_number = args.month
-        month_name = date(2000, month_number, 1).strftime("%B")
+        if args.month is not None:
+            month_number = args.month
+            month_name = date(2000, month_number, 1).strftime("%B")
 
-        print(f"Total expenses for {month_name}: ${summary(args.month)}")
+            print(f"Total expenses for {month_name}: ${summary(args.month)}")
+        if args.month is None:
+            print(f"Total expenses: ${summary()}")
 
     if args.action == "delete":
         result = delete(args.id)
