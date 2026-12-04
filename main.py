@@ -10,14 +10,15 @@ def expenses():
     # ADD
     if args.action == "add":
         mov_id, total_month, budget = add(args.description, args.amount, args.category)
-        print(f"Gasto agregado con éxito: (ID: {mov_id})")
+        print(f"Expense added successfully: (ID: {mov_id})")
         if total_month > budget:
             print("-" * 42)
-            print("⚠️  ALERTA: Estás superando el presupuesto")
-            print(f"  • Presupuesto mes : ${budget:,.0f}".replace(",", "."))
-            print(f"  • Total gasto mes : ${total_month:,.0f}".replace(",", "."))
-            print(f"  • Exceso          : +${total_month - budget:,.0f}".replace(",", "."))
+            print("⚠️  WARNING: You are exceeding your budget")
+            print(f"  • Monthly budget  : ${budget:,.0f}".replace(",", "."))
+            print(f"  • Monthly spent   : ${total_month:,.0f}".replace(",", "."))
+            print(f"  • Over budget     : +${total_month - budget:,.0f}".replace(",", "."))
             print("-" * 42)
+
 
     # LIST
     if args.action == "list":
@@ -47,7 +48,7 @@ def expenses():
     if args.action == "edit":
         if args.date is None and args.description is None and args.amount is None and args.category is None:
             print(
-                "Debe indicar almenos un campo a editar (--date, --description, --amount, --category)"
+                "You must specify at least one field to update (--date, --description, --amount, --category)"
             )
         else:
             result = edit(
@@ -77,7 +78,7 @@ def expenses():
     if args.action == "export":
         result = export_to_csv()
         if  result == False:
-            print(" - No hay data")
+            print(" - No data available")
         else:
          print(" - Expenses exported successfully")
 
