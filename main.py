@@ -1,6 +1,6 @@
 from datetime import date
 from cli import parse_args
-from tracker import add, list_e, summary, delete, edit, reindex, add_budget, list_budget
+from tracker import add, list_e, summary, delete, edit, reindex, add_budget, list_budget, export_to_csv
 
 
 def expenses():
@@ -72,6 +72,14 @@ def expenses():
 
     if args.action == "list_budget":
         list_budget(args.year, args.month)
+
+    # EXPORT
+    if args.action == "export":
+        result = export_to_csv()
+        if  result == False:
+            print(" - No hay data")
+        else:
+         print(" - Expenses exported successfully")
 
 if __name__ == "__main__":
     expenses()

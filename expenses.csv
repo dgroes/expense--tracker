@@ -1,9 +1,18 @@
-1,1990-01-01,Sueldo: Mirador,290000
-2,2026-11-30,Macdonald,-3890
-3,2026-11-30,Bravery Gato,-42000
-4,2026-11-30,Corte de pelo,-12000
-5,2026-11-30,Pan,-1200
-6,2026-11-30,Pan,-1300
-7,2026-12-01,Cuerdas Daddario,10000
-1,2026-12-01,Pago de internet Mundo Hogar,15000
-933,2026-12-01,Chuleta,3250
+﻿id;date;description;amount;category
+1;2026-02-02;Sueldo: Mirador;290000;Uncategorized
+2;2026-11-30;Macdonald;3890;Chatarra
+3;2026-11-30;Bravery Gato;42000;Uncategorized
+4;2026-11-30;Corte de pelo;12000;Uncategorized
+5;2026-11-30;Pan;1200;Uncategorized
+6;2026-11-30;Pan;1300;Uncategorized
+7;2026-11-03;Cuerdas Daddario;10000;Uncategorized
+8;2026-12-01;Pago de internet Mundo Hogar;15000;Uncategorized
+9;2026-11-03;Rust is God;10000;Uncategorized
+10;2026-12-01;Tomates;2340;Uncategorized
+11;2026-12-01;Platanos;2340;Fruta
+12;2026-11-01;Dulce;100;Chatarra
+13;2026-12-01;Helado;330;Snack
+14;2026-12-02;Hamburguesa;660;Chatarra
+15;2026-12-04;Bucket;2500;Uncategorized
+16;2025-10-01;Algo;4550;Uncategorized
+17;2026-12-04;Ropa;34000;Ropa

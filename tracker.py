@@ -1,5 +1,5 @@
 from datetime import date
-from storage import movements_json, save_movements_json, budget_json, save_budgets_json
+from storage import movements_json, save_movements_json, budget_json, save_budgets_json, csv_export, save_csv
 
 
 def assing_id(listing:list):
@@ -200,3 +200,19 @@ def list_budget(year, month):
     else:
         percentage = (expenses / budget) * 100
         print(f"\n📊 You have used {percentage:.1f}% of your budget.")
+
+def export_to_csv():
+    movements = movements_json()
+
+    # si está vacio
+    if not movements:
+        return False
+    
+    expenses = []
+    headers = list(movements[0].keys())
+
+    for mov in movements:
+        values = list(mov.values())
+        expenses.append(values)
+    
+    return save_csv(expenses, headers)

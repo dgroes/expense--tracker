@@ -66,7 +66,7 @@ def parse_args():
         "reindex", help="Reindex expense IDs sequentially"
     )
 
-    # Budget
+    # BUDGET
     parser_budget = subparsers.add_parser(
         "add_budget", help="Set a monthly budget"
     )
@@ -88,6 +88,11 @@ def parse_args():
     )
     parser_budget_list.add_argument(
         "--month", type=int, required=True, help="Year of budget"
+    )
+
+    # EXPORT
+    parser_export = subparsers.add_parser(
+        "export", help="Export expenses to CSV)"
     )
 
     return parser.parse_args()
