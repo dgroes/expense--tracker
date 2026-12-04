@@ -104,11 +104,18 @@
         "amount": 2500,
         "category": "Uncategorized"
     },
-     {
+    {
         "id": 16,
         "date": "2025-10-01",
         "description": "Algo",
         "amount": 4550,
         "category": "Uncategorized"
+    },
+    {
+        "id": 17,
+        "date": "2026-12-04",
+        "description": "Ropa",
+        "amount": 34000,
+        "category": "Ropa"
     }
 ]

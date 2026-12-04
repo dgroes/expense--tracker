@@ -12,5 +12,19 @@
         "month": 11,
         "amount": 300000,
         "created_at": "2026-12-04"
+    },
+    {
+        "id": 3,
+        "year": 2026,
+        "month": 11,
+        "amount": 298000,
+        "created_at": "2026-12-04"
+    },
+    {
+        "id": 4,
+        "year": 2026,
+        "month": 10,
+        "amount": 200000,
+        "created_at": "2026-12-04"
     }
 ]

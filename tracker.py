@@ -27,7 +27,32 @@ def add(description, amount, category=None):
         }
     )
     save_movements_json(movements)
-    return new_id
+
+    # Luego de que se añade sacar (sumar) el total del mes
+    # Ese total del mes contrastarlo con el Budget establecido del mes
+    # Si ya lo supero dar una advertencia, de que se está pasando el presupuesto
+    summary_movements = []
+    new_movements = movements
+    c_date = date.today()
+    print(c_date)
+
+    for s in new_movements:
+        s_date = date.fromisoformat(s["date"])
+        if s_date.month == c_date.month:
+            summary_movements.append(s["amount"])
+
+    total = sum(summary_movements)
+    budget = 0
+
+    budget_list = budget_json()
+
+    for b in budget_list:
+        if b["year"] == c_date.year:
+            if b["month"] == c_date.month:
+                budget = b["amount"]
+
+    return new_id, total, budget
+
 
 
 def list_e(category=None):
@@ -36,7 +61,9 @@ def list_e(category=None):
     if not category == None:
         movements_list = [m for m in movements_list if m["category"] == category]
 
-    print(f"{'ID':<4} {'Date':<12} {'Description':<20} {'Amount':<9} {'Category':<16}")
+    header = f"{'ID':<4} {'Date':<12} {'Description':<20} {'Amount':<10} {'Category':<16}"
+    print(header)
+    print("-" * len(header)) 
     for m in movements_list:
         if category is not None:
             m["category"] == category.lower()

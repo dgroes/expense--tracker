@@ -9,8 +9,15 @@ def expenses():
 
     # ADD
     if args.action == "add":
-        created_id = add(args.description, args.amount, args.category)
-        print(f"Gasto agregado con éxito: (ID: {created_id})")
+        mov_id, total_month, budget = add(args.description, args.amount, args.category)
+        print(f"Gasto agregado con éxito: (ID: {mov_id})")
+        if total_month > budget:
+            print("-" * 42)
+            print("⚠️  ALERTA: Estás superando el presupuesto")
+            print(f"  • Presupuesto mes : ${budget:,.0f}".replace(",", "."))
+            print(f"  • Total gasto mes : ${total_month:,.0f}".replace(",", "."))
+            print(f"  • Exceso          : +${total_month - budget:,.0f}".replace(",", "."))
+            print("-" * 42)
 
     # LIST
     if args.action == "list":
