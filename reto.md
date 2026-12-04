@@ -8,16 +8,16 @@ Construye una aplicación simple de seguimiento de gastos para administrar tus f
 ## Requisitos
 La aplicación debe ejecutarse desde la línea de comandos y debe tener las siguientes características:
 
-* Los usuarios pueden agregar un gasto con una descripción y un monto.
-* Los usuarios pueden actualizar un gasto.
-* Los usuarios pueden eliminar un gasto.
-* Los usuarios pueden ver todos los gastos.
-* Los usuarios pueden ver un resumen de todos los gastos.
-* Los usuarios pueden ver un resumen de los gastos de un mes específico (del año actual).
+* Los usuarios pueden agregar un gasto con una descripción y un monto. ✔
+* Los usuarios pueden actualizar un gasto. ✔
+* Los usuarios pueden eliminar un gasto. ✔
+* Los usuarios pueden ver todos los gastos. ✔
+* Los usuarios pueden ver un resumen de todos los gastos. ✔
+* Los usuarios pueden ver un resumen de los gastos de un mes específico (del año actual). ✔
 
 Aquí hay algunas características adicionales que puedes agregar a la aplicación:
 
-* Agregar categorías de gastos y permitir a los usuarios filtrar los gastos por categoría.
+* Agregar categorías de gastos y permitir a los usuarios filtrar los gastos por categoría. ✔
 * Permitir a los usuarios establecer un presupuesto para cada mes y mostrar una advertencia cuando el usuario supere el presupuesto.
 * Permitir a los usuarios exportar los gastos a un archivo CSV.
 

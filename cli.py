@@ -15,14 +15,23 @@ def parse_args():
     parser_add.add_argument(
         "--amount", required=True, type=int, help="Monto del movimiento"
     )
+    parser_add.add_argument(
+        "--category", required=False, type=str, help="Categoría del movimiento"
+    )
 
     # LIST
     parser_list = subparsers.add_parser("list", help="Listado de movimientos")
+    parser_list.add_argument(
+        "--category"
+    )
 
     # SUMARY
     parser_summary = subparsers.add_parser("summary", help="Sacar cuentas totales")
     parser_summary.add_argument(
         "--month", type=int, required=False, help="Mes del año actual"
+    )
+    parser_summary.add_argument(
+        "--category", type=str, required=False, help="Total de categorías"
     )
 
     # DELETE
@@ -45,10 +54,16 @@ def parse_args():
     parser_edit.add_argument(
         "--amount", type=int, required=False, help="Monto a modificar"
     )
+    parser_edit.add_argument(
+        "--category", type=str, required=False, help="Categoría a modificar"
+    )
 
-    # REINDEX (opcional) // Reindex: Reordenar índices
+    # REINDEX (Extra: Propio) // Reindex: Reordenar índices
     parser_reindex = subparsers.add_parser(
         "reindex", help="Reindex expense IDs sequentially"
     )
+
+    # CATEGORY (Extra)
+    parser_category = subparsers.add_parser("category")
 
     return parser.parse_args()

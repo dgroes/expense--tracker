@@ -10,39 +10,52 @@ def assing_id():
     return movements[-1]["id"] + 1
 
 
-def add(description, amount):
+def add(description, amount, category=None):
     movements = movements_json()
     new_id = assing_id()
+    
+    if category is None: category = "Uncategorized"
+
     movements.append(
         {
             "id": new_id,
             "date": date.today().isoformat(),
             "description": description,
             "amount": amount,
+            "category": category
         }
     )
     save_movements_json(movements)
     return new_id
 
 
-def list_e():
+def list_e(category= None):
+    
     movements_list = movements_json()
-    print(f"{'ID':<4} {'Date':<12} {'Description':<20} {'Amount':<8}")
+    if not category == None:
+        movements_list = [m for m in movements_list if m["category"] == category]
+    
+    print(f"{'ID':<4} {'Date':<12} {'Description':<20} {'Amount':<9} {'Category':<16}")
     for m in movements_list:
+        if category is not None:
+            m["category"] == category.lower()
         des = (
             m["description"][:16] + "..."
             if len(m["description"]) > 17
             else m["description"]
         )
-        print(f"{m["id"]:<4} {m["date"]:<12} {des:<20} ${m["amount"]:<8}")
+        print(f"{m["id"]:<4} {m["date"]:<12} {des:<20} ${m["amount"]:<9} {m["category"]:<16}")
 
 
-def summary(month=None):
+def summary(month=None, category=None):
 
     # SUMMARY
     # expense-tracker summary
     summary_movements = []
     movements_list = movements_json()
+    if not category == None:
+        movements_list = [m for m in movements_list if m["category"] == category]
+        
     for m in movements_list:
 
         if month is not None:
@@ -70,7 +83,7 @@ def delete(id):
     return True
 
 
-def edit(id, new_date=None, description=None, amount=None):
+def edit(id, new_date=None, description=None, amount=None, category=None):
     result = False
     movements = movements_json()
 
@@ -83,6 +96,8 @@ def edit(id, new_date=None, description=None, amount=None):
                 m["description"] = description
             if amount is not None:
                 m["amount"] = amount
+            if category is not None:
+                m["category"] = category
 
     if result:
         save_movements_json(movements)
