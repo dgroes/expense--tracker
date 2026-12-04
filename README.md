@@ -1,5 +1,7 @@
 # Expense Tracker CLI
 
+- https://roadmap.sh/projects/expense-tracker
+
 A simple command-line interface (CLI) application built in Python to manage personal finances, track expenses, set monthly budgets, and export reports to CSV.
 
 This project is a solution for the [Expense Tracker](https://roadmap.sh) challenge on roadmap.sh (`https://roadmap.sh`).
