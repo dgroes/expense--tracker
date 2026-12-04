@@ -1,6 +1,6 @@
 from datetime import date
 from cli import parse_args
-from tracker import add, list_e, summary, delete, edit, reindex
+from tracker import add, list_e, summary, delete, edit, reindex, add_budget, list_budget
 
 
 def expenses():
@@ -18,13 +18,15 @@ def expenses():
 
     # SUMMARY
     if args.action == "summary":
-        if args.month is not None:
-            month_number = args.month
-            month_name = date(2000, month_number, 1).strftime("%B")
+        total = summary(year=args.year, month=args.month, category=args.category)
+        display_year = args.year if args.year is not None else date.today().year
 
-            print(f"Total expenses for {month_name}: ${summary(args.month, args.category)}")
-        if args.month is None:
-            print(f"Total expenses: ${summary(None, args.category)}")
+        if args.month is not None:
+            month_name = date(2000, args.month, 1).strftime("%B")
+            print(f"Total expenses for {month_name} {display_year}: ${total}")
+        else:
+            print(f"Total expenses for {display_year}: ${total}")
+
 
     # DELETE
     if args.action == "delete":
@@ -58,6 +60,11 @@ def expenses():
         reindex()
         print("Expenses reindexed successfully")
 
+    if args.action =="add_budget":
+        add_budget(args.year, args.month, args.amount)
+
+    if args.action == "list_budget":
+        list_budget(args.year, args.month)
 
 if __name__ == "__main__":
     expenses()

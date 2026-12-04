@@ -1,20 +1,21 @@
 from datetime import date
-from storage import movements_json, save_movements_json
+from storage import movements_json, save_movements_json, budget_json, save_budgets_json
 
 
-def assing_id():
-    movements = movements_json()
+def assing_id(listing:list):
+    # movements = movements_json()
 
-    if not movements:
+    if not listing:
         return 1
-    return movements[-1]["id"] + 1
+    return listing[-1]["id"] + 1
 
 
 def add(description, amount, category=None):
     movements = movements_json()
-    new_id = assing_id()
-    
-    if category is None: category = "Uncategorized"
+    new_id = assing_id(movements)
+
+    if category is None:
+        category = "Uncategorized"
 
     movements.append(
         {
@@ -22,19 +23,19 @@ def add(description, amount, category=None):
             "date": date.today().isoformat(),
             "description": description,
             "amount": amount,
-            "category": category
+            "category": category,
         }
     )
     save_movements_json(movements)
     return new_id
 
 
-def list_e(category= None):
-    
+def list_e(category=None):
+
     movements_list = movements_json()
     if not category == None:
         movements_list = [m for m in movements_list if m["category"] == category]
-    
+
     print(f"{'ID':<4} {'Date':<12} {'Description':<20} {'Amount':<9} {'Category':<16}")
     for m in movements_list:
         if category is not None:
@@ -44,31 +45,33 @@ def list_e(category= None):
             if len(m["description"]) > 17
             else m["description"]
         )
-        print(f"{m["id"]:<4} {m["date"]:<12} {des:<20} ${m["amount"]:<9} {m["category"]:<16}")
+        print(
+            f"{m["id"]:<4} {m["date"]:<12} {des:<20} ${m["amount"]:<9} {m["category"]:<16}"
+        )
 
 
-def summary(month=None, category=None):
-
-    # SUMMARY
-    # expense-tracker summary
-    summary_movements = []
+def summary(year=None, month=None, category=None):
+    # si year es None, se usa el año actual por defecto
+    target_year = year if year is not None else date.today().year
+    
     movements_list = movements_json()
-    if not category == None:
+
+    # filtrar por categoría si hay una
+    if category is not None:
         movements_list = [m for m in movements_list if m["category"] == category]
-        
+
+    summary_movements = []
     for m in movements_list:
+        m_date = date.fromisoformat(m["date"])
 
-        if month is not None:
-            current_year = date.today().year
-            m_date = date.fromisoformat(m["date"])
-
-            if current_year == m_date.year:
-                if month == m_date.month:
-                    summary_movements.append(m["amount"])
-        else:
-            summary_movements.append(m["amount"])
+        # verificar que coincida el año
+        if m_date.year == target_year:
+            # Si month es None, se usa todo el año. Si no, se exige que coincida el mes.
+            if month is None or m_date.month == month:
+                summary_movements.append(m["amount"])
 
     return sum(summary_movements)
+
 
 
 def delete(id):
@@ -115,3 +118,58 @@ def reindex():
         m["id"] = counter
         counter += 1
     save_movements_json(movements)
+
+
+def add_budget(year, month, amount):
+    budgets = budget_json()
+    new_id = assing_id(budgets)
+
+    budgets.append(
+        {
+            "id": new_id,
+            "year": year,
+            "month": month,
+            "amount": amount,
+            "created_at": date.today().isoformat(),
+        }
+    )
+    save_budgets_json(budgets)
+
+def list_budget(year, month):
+    expenses = summary(year, month)
+    budget_list = [b for b in budget_json() if b["month"] == month]
+
+
+    """ 
+    {"year": 2026, "month": 12, "amount": 200000}, # índice 0 (el más viejo)
+    {"year": 2026, "month": 12, "amount": 300000}  # índice -1 (el más reciente)
+
+    Con: "budget = budget_list[-1]["amount"] if budget_list else 0" es: 
+        ``Dame el último diccionario que se guardó en la lista" (el de 300000``
+    """
+    budget = budget_list[-1]["amount"] if budget_list else 0
+    balance = budget - expenses
+
+    # formateo
+    fmt_budget = f"${budget:,.0f}"
+    fmt_expenses = f"${expenses:,.0f}"
+    fmt_balance = f"${abs(balance):,.0f}"
+
+    if balance < 0:
+        fmt_balance = f"-{fmt_balance}"
+
+    header_year = f"/{year}" if year else ""
+    print(f"\n=== BUDGET SUMMARY ({month:02d}{header_year}) ===")
+    print(f"{'Budget:':<15} {fmt_budget:>12}")
+    print(f"{'Expenses:':<15} {fmt_expenses:>12}")
+    print("-" * 28)
+    print(f"{'Remaining:':<15} {fmt_balance:>12}")
+
+    # alertas
+    if budget == 0:
+        print("\n⚠️  No budget set for this month.")
+    elif balance < 0:
+        print("\n🚨 Warning: You have exceeded your budget!")
+    else:
+        percentage = (expenses / budget) * 100
+        print(f"\n📊 You have used {percentage:.1f}% of your budget.")

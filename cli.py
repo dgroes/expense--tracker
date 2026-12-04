@@ -28,7 +28,10 @@ def parse_args():
     # SUMARY
     parser_summary = subparsers.add_parser("summary", help="Sacar cuentas totales")
     parser_summary.add_argument(
-        "--month", type=int, required=False, help="Mes del año actual"
+        "--month", type=int, required=False, help="Mes del año"
+    )
+    parser_summary.add_argument(
+        "--year", type=int, required=False, help="Año"
     )
     parser_summary.add_argument(
         "--category", type=str, required=False, help="Total de categorías"
@@ -63,7 +66,28 @@ def parse_args():
         "reindex", help="Reindex expense IDs sequentially"
     )
 
-    # CATEGORY (Extra)
-    parser_category = subparsers.add_parser("category")
+    # Budget
+    parser_budget = subparsers.add_parser(
+        "add_budget", help="Set a monthly budget"
+    )
+    parser_budget.add_argument(
+        "--year", type=int, required=True, help="Year of budget"
+    )
+    parser_budget.add_argument(
+        "--month", type=int, required=True, help="Year of budget"
+    )
+    parser_budget.add_argument(
+        "--amount", type=int, required=True, help="Budget"
+    )
+
+    parser_budget_list = subparsers.add_parser(
+        "list_budget", help="List of budger monthly"
+    )
+    parser_budget_list.add_argument(
+        "--year", type=int, required=True, help="Year of budget"
+    )
+    parser_budget_list.add_argument(
+        "--month", type=int, required=True, help="Year of budget"
+    )
 
     return parser.parse_args()

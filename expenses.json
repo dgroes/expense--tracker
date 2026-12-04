@@ -1,7 +1,7 @@
 [
     {
         "id": 1,
-        "date": "2026-11-02",
+        "date": "2026-02-02",
         "description": "Sueldo: Mirador",
         "amount": 290000,
         "category": "Uncategorized"
@@ -10,42 +10,42 @@
         "id": 2,
         "date": "2026-11-30",
         "description": "Macdonald",
-        "amount": -3890,
+        "amount": 3890,
         "category": "Chatarra"
     },
     {
         "id": 3,
         "date": "2026-11-30",
         "description": "Bravery Gato",
-        "amount": -42000,
+        "amount": 42000,
         "category": "Uncategorized"
     },
     {
         "id": 4,
         "date": "2026-11-30",
         "description": "Corte de pelo",
-        "amount": -12000,
+        "amount": 12000,
         "category": "Uncategorized"
     },
     {
         "id": 5,
         "date": "2026-11-30",
         "description": "Pan",
-        "amount": -1200,
+        "amount": 1200,
         "category": "Uncategorized"
     },
     {
         "id": 6,
         "date": "2026-11-30",
         "description": "Pan",
-        "amount": -1300,
+        "amount": 1300,
         "category": "Uncategorized"
     },
     {
         "id": 7,
         "date": "2026-11-03",
         "description": "Cuerdas Daddario",
-        "amount": -10000,
+        "amount": 10000,
         "category": "Uncategorized"
     },
     {
@@ -59,42 +59,56 @@
         "id": 9,
         "date": "2026-11-03",
         "description": "Rust is God",
-        "amount": -10000,
+        "amount": 10000,
         "category": "Uncategorized"
     },
     {
         "id": 10,
         "date": "2026-12-01",
         "description": "Tomates",
-        "amount": -2340,
+        "amount": 2340,
         "category": "Uncategorized"
     },
     {
         "id": 11,
         "date": "2026-12-01",
         "description": "Platanos",
-        "amount": -2340,
+        "amount": 2340,
         "category": "Fruta"
     },
     {
         "id": 12,
         "date": "2026-11-01",
         "description": "Dulce",
-        "amount": -100,
+        "amount": 100,
         "category": "Chatarra"
     },
     {
         "id": 13,
         "date": "2026-12-01",
         "description": "Helado",
-        "amount": -330,
+        "amount": 330,
         "category": "Snack"
     },
     {
         "id": 14,
         "date": "2026-12-02",
         "description": "Hamburguesa",
-        "amount": -660,
+        "amount": 660,
         "category": "Chatarra"
+    },
+    {
+        "id": 15,
+        "date": "2026-12-04",
+        "description": "Bucket",
+        "amount": 2500,
+        "category": "Uncategorized"
+    },
+     {
+        "id": 16,
+        "date": "2025-10-01",
+        "description": "Algo",
+        "amount": 4550,
+        "category": "Uncategorized"
     }
 ]

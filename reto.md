@@ -20,6 +20,7 @@ Aquí hay algunas características adicionales que puedes agregar a la aplicaci�
 * Agregar categorías de gastos y permitir a los usuarios filtrar los gastos por categoría. ✔
 * Permitir a los usuarios establecer un presupuesto para cada mes y mostrar una advertencia cuando el usuario supere el presupuesto.
 * Permitir a los usuarios exportar los gastos a un archivo CSV.
+* Usar argument_group
 
 La lista de comandos y su salida esperada se muestra a continuación:
 
